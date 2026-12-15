@@ -41,7 +41,7 @@ Are you sure you want to proceed? (y/n): """
 
 
 # WARNINGS AND WARNING CONTROL
-class YAMLConfigDeprecationWarming(DeprecationWarning):
+class YAMLConfigDeprecationWarning(DeprecationWarning):
 	pass
 
 
@@ -49,7 +49,7 @@ class YAMLConfigInvalidFormatWarning(UserWarning):
 	pass
 
 
-warnings.simplefilter("once", YAMLConfigDeprecationWarming)
+warnings.simplefilter("once", YAMLConfigDeprecationWarning)
 
 
 # DATACLASSES
@@ -116,7 +116,7 @@ def load_yaml_userconfig() -> YAMLUserConfig | None:
 	except FileNotFoundError:
 		return None
 
-	warnings.warn(DEPRECATION_WARNING, category=YAMLConfigDeprecationWarming)
+	warnings.warn(DEPRECATION_WARNING, category=YAMLConfigDeprecationWarning)
 	try:
 		userconfig = YAMLUserConfig(
 			useragent=yamlconfig["useragent"],

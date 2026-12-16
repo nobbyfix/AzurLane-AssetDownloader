@@ -1,5 +1,25 @@
 # Changelog
 
+## [5.4.1](https://github.com/nobbyfix/AzurLane-AssetDownloader/compare/v5.4.0...v5.4.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* correct name of YAMLConfigDeprecationWarning ([b6334e0](https://github.com/nobbyfix/AzurLane-AssetDownloader/commit/b6334e0130f78db0d6b4ce4755a13a15e9392245))
+* potential fix for errors during directory creation ([4f61cb8](https://github.com/nobbyfix/AzurLane-AssetDownloader/commit/4f61cb88c513923f50fae09e68e0aecb40f32ec5))
+
+## [5.4.0](https://github.com/nobbyfix/AzurLane-AssetDownloader/compare/v5.3.1...v5.4.0) (2026-11-19)
+
+
+### Features
+
+* add "coreactivityuitable" directory to default extraction whitelist ([708ddc0](https://github.com/nobbyfix/AzurLane-AssetDownloader/commit/708ddc07982ddb7623e07f971dd998dd53bd82f8))
+
+
+### Bug Fixes
+
+* correctly handle empty yaml config file ([1856b8d](https://github.com/nobbyfix/AzurLane-AssetDownloader/commit/1856b8dbce9ac55b0163570488350da8e0974cea))
+
 ## [5.3.1](https://github.com/nobbyfix/AzurLane-AssetDownloader/compare/v5.3.0...v5.3.1) (2026-10-11)
 
 

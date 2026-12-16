@@ -1,5 +1,6 @@
 import aiofile
 import aiohttp
+import asyncio
 import traceback
 from contextlib import AbstractAsyncContextManager
 from pathlib import Path
@@ -24,6 +25,27 @@ def get_chunk_size(file_size: int) -> int:
 	if file_size <= 4_194_304:  # ≤ 4 MB: (~14% files) -> 256 KB
 		return 262_144
 	return 1_048_576  # > 4 MB (top ~1% files): -> 1 MB
+
+
+async def ensure_directory(directory: Path, attempts: int = 3) -> None:
+	"""
+	Create a directory and its parents, retrying on transient filesystem errors.
+
+	Args:
+		directory: The directory to create
+		attempts: Total number of tries before the error is raised
+
+	Raises:
+		OSError: If the directory still cannot be created on the last try
+	"""
+	for attempt in range(attempts):
+		try:
+			directory.mkdir(parents=True, exist_ok=True)
+			return
+		except (FileExistsError, FileNotFoundError):
+			if attempt == attempts - 1:
+				raise
+			await asyncio.sleep(0.05 * 2**attempt)
 
 
 class AzurlaneAsyncDownloader(AbstractAsyncContextManager):
@@ -114,7 +136,7 @@ class AzurlaneAsyncDownloader(AbstractAsyncContextManager):
 					)
 					return False
 
-				save_destination.parent.mkdir(parents=True, exist_ok=True)
+				await ensure_directory(save_destination.parent)
 				async with aiofile.async_open(save_destination, "wb") as file:
 					# adjust chunksize based on filesize to reduce over-buffer for small files
 					# and syscalls for large files
